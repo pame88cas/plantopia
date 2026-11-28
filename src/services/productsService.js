@@ -1,4 +1,4 @@
-import { collection, doc, getDoc, getDocs } from "firebase/firestore";
+import { addDoc, collection, doc, getDoc, getDocs } from "firebase/firestore";
 import { db } from "../firebase/config";
 
 //Todas las funciones van a utilizar esta coleccion.
@@ -47,6 +47,21 @@ export const getProductById = async (id) => {
     }
   } catch (error) {
     console.error("Error al traer producto por ID:", error);
+    throw error;
+  }
+};
+
+/* -------------------------------------------------------------------------- */
+/*                              ALTA DE PRODUCTO                              */
+/* -------------------------------------------------------------------------- */
+export const createProduct = async (productData) => {
+  try {
+    //Tan facil como usar la funcion addDoc y pasarle la coleccion y el doc a agregar
+    const docRef = await addDoc(productsRef, productData);
+
+    return docRef.id; // por si queremos usar el id para algo (ej: pagina de exito)
+  } catch (error) {
+    console.error("Error al crear producto:", error);
     throw error;
   }
 };
