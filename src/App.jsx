@@ -3,6 +3,7 @@ import "./App.css";
 import { ItemListContainer } from "./components/ItemListContainer/ItemListContainer";
 import { ItemDetailContainer } from "./components/ItemDetailContainer/ItemDetailContainer";
 import { CartView } from "./components/Cart/CartView";
+import { ContactView } from "./components/ContactView/ContactView";
 import { Login } from "./components/Login/Login";
 import { ProtectedRoute } from "./components/ProtectedRoute/ProtectedRoute";
 import { PublicLayout } from "./layouts/PublicLayout";
@@ -21,6 +22,7 @@ function App() {
         <Route path="/category/:category" element={<ItemListContainer />} />
         <Route path="/product/:id" element={<ItemDetailContainer />} />
         <Route path="/cart" element={<CartView />} />
+        <Route path="/contacto" element={<ContactView />} />
       </Route>
 
       {/* Login por fuera de AdminLayout para poder acceder sin estar logueados */}

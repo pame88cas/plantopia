@@ -20,7 +20,9 @@ header {
 }
 
 .logo-container span {
-  font-size: 1.7rem;
-  font-weight: bold;
+  font-family: "Fraunces", serif;
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
   color: var(--text);
 }

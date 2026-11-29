@@ -1,0 +1,158 @@
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 2.5rem;
+  max-width: 55rem;
+  margin: 0 auto 3rem;
+}
+
+@media (max-width: 760px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact-form {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.8rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.contact-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.contact-form .optional {
+  font-weight: 400;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  font: inherit;
+  padding: 0.7rem 0.9rem;
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.contact-form textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(217, 166, 121, 0.2);
+}
+
+.contact-success {
+  color: var(--success);
+  font-weight: 600;
+  text-align: center;
+  margin: 0;
+}
+
+.contact-info {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.8rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.contact-info h3 {
+  font-family: "Fraunces", serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0 0 0.3rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem;
+
+  border-radius: 10px;
+  transition: 0.2s;
+}
+
+a.contact-item:hover {
+  background: var(--card);
+}
+
+.contact-icon {
+  width: 2.4rem;
+  height: 2.4rem;
+  min-width: 2.4rem;
+
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-whatsapp {
+  background: #e7f4ea;
+  border-color: #cfe8d6;
+  color: #3f8a52;
+}
+
+.icon-instagram {
+  background: #fdeef1;
+  border-color: #f6d9e0;
+  color: #c13584;
+}
+
+.icon-email {
+  background: #eef2fb;
+  border-color: #dce3f5;
+  color: #4a63b0;
+}
+
+.icon-clock {
+  background: var(--card);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+.contact-item div {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-item strong {
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.contact-item span {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}

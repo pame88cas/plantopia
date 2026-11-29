@@ -3,6 +3,28 @@
   margin: auto;
 }
 
+.detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+
+  margin: 0 0 1rem;
+  padding: 0;
+
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.detail-back:hover {
+  color: var(--primary);
+}
+
 .detail-wrapper .card p:first-of-type {
   display: block;
   overflow: visible;

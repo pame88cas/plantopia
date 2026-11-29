@@ -18,10 +18,164 @@
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
 }
 
+.card-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  perspective: 1200px;
+}
+
+/* Capa pareja encima de todas las fotos, para que se vean como parte
+   de un mismo catalogo aunque las fotos originales sean distintas */
+.card-image-wrapper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    165deg,
+    rgba(217, 166, 121, 0.14),
+    rgba(63, 74, 63, 0.1)
+  );
+  mix-blend-mode: multiply;
+}
+
+.card-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 18rem;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+
+.card-flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-face-back {
+  transform: rotateY(180deg);
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.6rem;
+  padding: 1.2rem;
+}
+
 .card img {
   width: 100%;
   height: 18rem;
   object-fit: cover;
+  transition: transform 0.6s ease;
+  filter: saturate(0.92) contrast(1.04) brightness(1.02);
+}
+
+.card-image-wrapper:hover img {
+  transform: scale(1.06);
+}
+
+.card .card-flip-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 2;
+  width: 1.9rem;
+  height: 1.9rem;
+  margin: 0;
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  background: rgba(63, 74, 63, 0.55);
+  backdrop-filter: blur(2px);
+  color: #fff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: 0.2s;
+}
+
+.card .card-flip-btn:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.card-back-title {
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.card-back-text {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.card .card-flip-btn-back {
+  margin: 0;
+  padding: 0.4rem 1.1rem;
+
+  border: none;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.card .card-flip-btn-back:hover {
+  background: var(--primary-hover);
+}
+
+.card-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  background: rgba(63, 74, 63, 0.88);
+  padding: 0.8rem 1rem;
+
+  transform: translateY(100%);
+  transition: transform 0.35s ease;
+}
+
+.card-image-wrapper:hover .card-panel {
+  transform: translateY(0);
+}
+
+.card-panel-tag {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--primary);
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.card-panel-text {
+  display: block;
+  color: #fff;
+  font-size: 0.85rem;
+  line-height: 1.4;
 }
 
 .card h3 {

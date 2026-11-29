@@ -27,3 +27,8 @@ footer li {
 footer li:hover {
   color: var(--primary);
 }
+
+footer li a {
+  color: inherit;
+  text-decoration: none;
+}

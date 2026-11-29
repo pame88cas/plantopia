@@ -15,9 +15,14 @@ export const Nav = () => {
           </NavLink>
         </li>
         <li>
+          <NavLink to={"/contacto"}>Contacto</NavLink>
+        </li>
+        <li>
           <NavLink to={"/cart"}>
-            Carrito
-            {totalItems > 0 && <span className="incart">{totalItems}</span>}
+            <span id="cart-nav-link">
+              Carrito
+              {totalItems > 0 && <span className="incart">{totalItems}</span>}
+            </span>
           </NavLink>
         </li>
       </ul>

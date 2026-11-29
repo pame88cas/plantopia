@@ -38,7 +38,9 @@ export const CartProvider = ({ children }) => {
     //Forma funcional "prev"
     //setCart(prev => [...prev, item])
     setCart([...cart, item]);
-    alert("Producto agregado al carrito 🎉");
+    // Antes había un alert() acá, pero lo sacamos: cortaba la animación
+    // de "fly to cart" a la mitad. Ahora el aviso es visual (la planta
+    // vuela hasta el carrito y el ícono hace un salto).
   };
 
   //Eliminar del carrito
