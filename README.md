@@ -56,8 +56,8 @@ src/
 El sitio tiene una sección privada para gestionar productos, protegida con login (Firebase Authentication).
 
 - URL: `/admin/login`
-- Usuario: `admin@plantopia.com`
-- Contraseña: *(completar aquí antes de hacer el commit)*
+- Usuario: `admin@admin.com`
+- Contraseña: `admin123`
 
 Desde el panel se puede cargar un nuevo producto (nombre, precio, categoría, descripción e imagen). La imagen se sube a ImgBB y el producto se guarda en Firestore, por lo que aparece de inmediato en el catálogo público.
 
